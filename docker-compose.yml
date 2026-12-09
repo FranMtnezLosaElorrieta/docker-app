@@ -1,0 +1,34 @@
+# Servicios: cada uno es un contenedor. Su nombre es su nombre en la red (DNS).
+services:
+  bd:
+    build:
+      dockerfile: mysql/Dockerfile
+    image: biblioteca-mysql
+    env_file: bd.env
+    volumes:
+      - datos-biblioteca:/var/lib/mysql
+    networks:
+      - red-biblioteca
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      dockerfile: apache/Dockerfile
+    image: my-php-image
+    env_file: web.env
+    ports:
+      - "8090:80"
+    networks:
+      - red-biblioteca
+    depends_on:
+      bd:
+        condition: service_healthy
+# Lo que Compose crea si no existe
+networks:
+  red-biblioteca:
+volumes:
+  datos-biblioteca:

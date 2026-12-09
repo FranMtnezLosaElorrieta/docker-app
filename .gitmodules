@@ -1,0 +1,3 @@
+[submodule "biblioteca-web"]
+	path = biblioteca-web
+	url = https://github.com/AnaFlames/biblioteca-web.git

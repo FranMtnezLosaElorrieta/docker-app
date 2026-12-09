@@ -15,29 +15,28 @@ Autor/a: Francisco Martínez-Losa · 2º DAW · Despliegue de Aplicaciones Web
 
 ## Puesta en marcha
 
-1. Clonar:
+1. Clonar el repositorio con la web (submódulo):
+```
+git clone --recurse-submodules https://github.com/AnaFlames/biblioteca-web.git
+cd biblioteca-web.git
+```
+2. Crear las variables a partir de las plantillas y poner las contraseñas (la del usuario, igual
+en los dos archivos):
+```
+cp bd.env.ejemplo bd.env
+cp web.env.ejemplo web.env
+nano bd.env
+nano web.env
 
 ```
-git clone https://github.com/FranMtnezLosaElorrieta/docker-app.git
-cd docker-app/apache
-git clone https://github.com/AnaFlames/biblioteca-web.git
+3. Construir y levantar (la web espera a que la base de datos esté lista):
 ```
-
-2. Construir y arrancar:
-
+docker compose up -d --build
+docker compose ps
 ```
-docker build -t my-php-image .
-docker run -d --name my-php-container -p 8090:80 my-php-image
-```
-
-3. Abrir `http://http://192.168.56.101/:8090`.
-
-## Puertos
-
-| Servidor | Contenedor | Servicio |
-|----------|------------|----------|
-| 8090     | 80         | Apache (web) |
-
-## Pendiente
-
-- La base de datos MySQL: la página Libros todavía no funciona.
+4. Abrir `http://192.168.56.101:8090/libros.php`.
+- Parar y quitar: `docker compose down` (los datos se quedan en el volumen).
+- Empezar de cero (se borran los datos): `docker compose down -v`.
+- Si se clonó sin `--recurse-submodules`: `git submodule update --init`.
+## Versiones
+- `v1.0`: Primera versión desplegable con Compose.

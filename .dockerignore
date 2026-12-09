@@ -1,0 +1,5 @@
+# Lo que no se manda a Docker al construir
+.git
+**/.git
+*.env
+*.md
